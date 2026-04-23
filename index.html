@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa Onderhoudsbedrijf | Vakmanschap voor uw woning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              50:  '#eef2f8',
+              100: '#d5dff0',
+              200: '#aabfe1',
+              300: '#7a96cc',
+              400: '#4f70b5',
+              500: '#2c4e9a',
+              600: '#1e3a7f',
+              700: '#172d65',
+              800: '#12234e',
+              900: '#0e1b3d',
+            },
+            brand: {
+              red:   '#D42B2B',
+              green: '#4E9D45',
+              blue:  '#1B6BA8',
+              dark:  '#1A2E4A',
+            }
+          },
+          animation: {
+            'fade-up':      'fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            'fade-in':      'fadeIn 0.6s ease forwards',
+            'float':        'float 4s ease-in-out infinite',
+            'pulse-soft':   'pulseSoft 3s ease-in-out infinite',
+            'slide-right':  'slideRight 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            'counter':      'counter 2s ease-out forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(32px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%':   { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%':      { transform: 'translateY(-12px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%':      { opacity: '0.7', transform: 'scale(0.97)' },
+            },
+            slideRight: {
+              '0%':   { opacity: '0', transform: 'translateX(-32px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+          },
+          boxShadow: {
+            'soft':    '0 4px 24px 0 rgba(26,46,74,0.08)',
+            'medium':  '0 8px 40px 0 rgba(26,46,74,0.12)',
+            'strong':  '0 16px 64px 0 rgba(26,46,74,0.18)',
+            'glow-red': '0 0 40px 0 rgba(212,43,43,0.15)',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body { background-color: #F8F9FC; color: #1A2E4A; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #D42B2B; transition: width 0.3s cubic-bezier(0.22,1,0.36,1); border-radius: 2px; }
+    .nav-link:hover::after { width: 100%; }
+
+    .service-card { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(26,46,74,0.14); }
+
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12; animation: float 6s ease-in-out infinite; pointer-events: none; }
+
+    .stat-number { font-variant-numeric: tabular-nums; }
+
+    .gradient-text { background: linear-gradient(135deg, #D42B2B 0%, #1B6BA8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .checkmark-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: rgba(212,43,43,0.1); border-radius: 50%; flex-shrink: 0; }
+
+    .bento-card { background: #ffffff; border-radius: 1.75rem; padding: 2rem; box-shadow: 0 4px 24px rgba(26,46,74,0.07); border: 1px solid rgba(26,46,74,0.05); overflow: hidden; position: relative; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .bento-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(26,46,74,0.13); }
+
+    .process-line { position: absolute; top: 2.5rem; left: calc(50% + 2.5rem); width: calc(100% - 5rem); height: 2px; background: linear-gradient(90deg, #D42B2B, #1B6BA8); opacity: 0.2; }
+
+    nav.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); box-shadow: 0 2px 20px rgba(26,46,74,0.08); }
+
+    .mobile-menu { display: none; }
+    .mobile-menu.open { display: block; }
+
+    @media (max-width: 768px) {
+      .process-line { display: none; }
+    }
+
+    .cta-btn { background: #D42B2B; color: white; padding: 0.875rem 2rem; border-radius: 100px; font-weight: 600; font-size: 0.9375rem; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1), background 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,43,43,0.3); background: #bc2424; }
+    .cta-btn:active { transform: translateY(0); }
+
+    .outline-btn { background: transparent; color: #1A2E4A; padding: 0.875rem 2rem; border-radius: 100px; font-weight: 600; font-size: 0.9375rem; border: 2px solid rgba(26,46,74,0.2); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .outline-btn:hover { transform: translateY(-2px); border-color: #D42B2B; color: #D42B2B; background: rgba(212,43,43,0.04); }
+
+    .icon-wrap { width: 3rem; height: 3rem; border-radius: 0.875rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .testimonial-card { background: white; border-radius: 1.5rem; padding: 2rem; box-shadow: 0 4px 24px rgba(26,46,74,0.07); border: 1px solid rgba(26,46,74,0.05); }
+
+    input, textarea, select { font-family: 'Plus Jakarta Sans', sans-serif; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #D42B2B; box-shadow: 0 0 0 3px rgba(212,43,43,0.1); }
+  </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════ NAVIGATION -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo SVG -->
+      <a href="#" class="flex items-center gap-3 flex-shrink-0">
+        <svg width="48" height="42" viewBox="0 0 48 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Green roof -->
+          <path d="M24 2L44 18H4L24 2Z" fill="none" stroke="#4E9D45" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Blue house sides -->
+          <path d="M8 18V38H40V18" fill="none" stroke="#1B6BA8" stroke-width="3"/>
+          <!-- Blue base accent -->
+          <line x1="8" y1="38" x2="40" y2="38" stroke="#1B6BA8" stroke-width="4" stroke-linecap="round"/>
+          <!-- Red checkmark -->
+          <path d="M15 27l6 6 12-12" stroke="#D42B2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="font-bold text-brand-dark text-lg leading-tight tracking-tight">nexa</div>
+          <div class="text-[10px] font-medium text-gray-400 uppercase tracking-widest leading-tight">onderhoudsbedrijf</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#diensten" class="nav-link text-sm font-medium text-brand-dark/80 hover:text-brand-dark transition-colors">Diensten</a>
+        <a href="#over-ons" class="nav-link text-sm font-medium text-brand-dark/80 hover:text-brand-dark transition-colors">Over ons</a>
+        <a href="#werkwijze" class="nav-link text-sm font-medium text-brand-dark/80 hover:text-brand-dark transition-colors">Werkwijze</a>
+        <a href="#projecten" class="nav-link text-sm font-medium text-brand-dark/80 hover:text-brand-dark transition-colors">Projecten</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-brand-dark/80 hover:text-brand-dark transition-colors">Contact</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="tel:+31201234567" class="outline-btn text-sm py-2.5 px-5">
+          <i class="ph ph-phone text-base"></i>
+          020 123 4567
+        </a>
+        <a href="#contact" class="cta-btn text-sm py-2.5 px-5">
+          Gratis offerte
+          <i class="ph ph-arrow-right text-base"></i>
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()">
+        <span class="w-6 h-0.5 bg-brand-dark transition-all duration-300" id="bar1"></span>
+        <span class="w-6 h-0.5 bg-brand-dark transition-all duration-300" id="bar2"></span>
+        <span class="w-6 h-0.5 bg-brand-dark transition-all duration-300" id="bar3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden mt-4 bg-white rounded-2xl shadow-strong border border-brand-dark/5 overflow-hidden">
+      <div class="flex flex-col p-4 gap-1">
+        <a href="#diensten"  onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-brand-dark hover:bg-gray-50 transition-colors">Diensten</a>
+        <a href="#over-ons"  onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-brand-dark hover:bg-gray-50 transition-colors">Over ons</a>
+        <a href="#werkwijze" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-brand-dark hover:bg-gray-50 transition-colors">Werkwijze</a>
+        <a href="#projecten" onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-brand-dark hover:bg-gray-50 transition-colors">Projecten</a>
+        <a href="#contact"   onclick="toggleMenu()" class="px-4 py-3 rounded-xl text-sm font-medium text-brand-dark hover:bg-gray-50 transition-colors">Contact</a>
+        <div class="h-px bg-gray-100 my-1"></div>
+        <a href="#contact" onclick="toggleMenu()" class="cta-btn justify-center mt-1">Gratis offerte <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════ HERO -->
+  <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Background elements -->
+    <div class="hero-blob w-[600px] h-[600px] bg-brand-blue top-[-100px] right-[-200px]"></div>
+    <div class="hero-blob w-[400px] h-[400px] bg-brand-green bottom-[-100px] left-[-100px]" style="animation-delay: 2s;"></div>
+
+    <!-- Subtle grid -->
+    <div class="absolute inset-0 opacity-[0.025]" style="background-image: linear-gradient(#1A2E4A 1px, transparent 1px), linear-gradient(90deg, #1A2E4A 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Copy -->
+        <div>
+          <!-- Badge -->
+          <div class="reveal inline-flex items-center gap-2 bg-white border border-brand-dark/10 rounded-full px-4 py-2 mb-8 shadow-soft">
+            <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse-soft"></span>
+            <span class="text-xs font-semibold text-brand-dark/70 uppercase tracking-widest">Al 15 jaar vakmanschap</span>
+          </div>
+
+          <h1 class="reveal delay-100 font-serif text-5xl lg:text-6xl xl:text-7xl font-bold text-brand-dark leading-[1.05] tracking-tight mb-6">
+            Uw woning<br/>
+            in <span class="gradient-text italic">perfecte</span><br/>
+            staat
+          </h1>
+
+          <p class="reveal delay-200 text-lg text-brand-dark/60 leading-relaxed mb-8 max-w-lg">
+            Nexa verzorgt al het onderhoud aan uw woning — van schilderwerk tot installaties. Vakkundig, betrouwbaar en altijd op tijd.
+          </p>
+
+          <!-- USPs -->
+          <div class="reveal delay-300 flex flex-col sm:flex-row gap-3 mb-10">
+            <div class="flex items-center gap-2.5">
+              <div class="checkmark-icon"><i class="ph ph-check-bold text-brand-red text-xs"></i></div>
+              <span class="text-sm font-medium text-brand-dark/75">Gratis inspectie</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="checkmark-icon"><i class="ph ph-check-bold text-brand-red text-xs"></i></div>
+              <span class="text-sm font-medium text-brand-dark/75">Gecertificeerde vakmensen</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="checkmark-icon"><i class="ph ph-check-bold text-brand-red text-xs"></i></div>
+              <span class="text-sm font-medium text-brand-dark/75">5 jaar garantie</span>
+            </div>
+          </div>
+
+          <div class="reveal delay-400 flex flex-wrap gap-4">
+            <a href="#contact" class="cta-btn">
+              Vraag gratis offerte aan
+              <i class="ph ph-arrow-right"></i>
+            </a>
+            <a href="#diensten" class="outline-btn">
+              Bekijk diensten
+            </a>
+          </div>
+
+          <!-- Social proof -->
+          <div class="reveal delay-500 flex items-center gap-4 mt-10">
+            <div class="flex -space-x-2">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-green to-brand-blue border-2 border-white flex items-center justify-center text-white text-xs font-bold">M</div>
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-blue to-navy-700 border-2 border-white flex items-center justify-center text-white text-xs font-bold">J</div>
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-red to-orange-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">A</div>
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-navy-600 to-brand-green border-2 border-white flex items-center justify-center text-white text-xs font-bold">K</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1 mb-0.5">
+                <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+                <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+                <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+                <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+                <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+                <span class="text-sm font-bold text-brand-dark ml-1">4.9</span>
+              </div>
+              <div class="text-xs text-brand-dark/50">+840 tevreden klanten</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Bento cards -->
+        <div class="hidden lg:grid grid-cols-2 gap-4 reveal-right">
+          <!-- Card 1: Large stat -->
+          <div class="bento-card col-span-2 flex items-center justify-between" style="background: linear-gradient(135deg, #1A2E4A 0%, #1B6BA8 100%);">
+            <div>
+              <div class="text-white/60 text-sm font-medium mb-1">Afgeronde projecten</div>
+              <div class="text-white text-5xl font-bold tracking-tight stat-number" data-target="2400">0</div>
+            </div>
+            <div class="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center">
+              <i class="ph ph-house-line text-white text-4xl"></i>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bento-card">
+            <div class="icon-wrap bg-brand-red/10 mb-4">
+              <i class="ph ph-paint-roller text-brand-red text-2xl"></i>
+            </div>
+            <div class="font-bold text-brand-dark mb-1">Schilderwerk</div>
+            <div class="text-sm text-brand-dark/55 leading-relaxed">Binnen & buiten, altijd strak afgewerkt</div>
+            <div class="mt-4 w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-red rounded-full" style="width: 92%;"></div>
+            </div>
+            <div class="text-xs text-brand-dark/40 mt-1">92% klanten kiezen dit</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bento-card">
+            <div class="icon-wrap bg-brand-blue/10 mb-4">
+              <i class="ph ph-wrench text-brand-blue text-2xl"></i>
+            </div>
+            <div class="font-bold text-brand-dark mb-1">Installaties</div>
+            <div class="text-sm text-brand-dark/55 leading-relaxed">CV, sanitair & elektra in één hand</div>
+            <div class="mt-4 flex gap-1.5">
+              <span class="text-xs bg-brand-blue/10 text-brand-blue px-2.5 py-1 rounded-full font-medium">CV</span>
+              <span class="text-xs bg-brand-green/10 text-brand-green px-2.5 py-1 rounded-full font-medium">Sanitair</span>
+              <span class="text-xs bg-brand-dark/10 text-brand-dark px-2.5 py-1 rounded-full font-medium">Elektra</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Rating -->
+          <div class="bento-card" style="background: linear-gradient(135deg, #4E9D45 0%, #2d7a25 100%);">
+            <div class="text-white/70 text-sm font-medium mb-2">Klantwaardering</div>
+            <div class="text-white text-4xl font-bold mb-1">9.4</div>
+            <div class="flex gap-0.5 mb-3">
+              <i class="ph ph-star-fill text-amber-300 text-sm"></i>
+              <i class="ph ph-star-fill text-amber-300 text-sm"></i>
+              <i class="ph ph-star-fill text-amber-300 text-sm"></i>
+              <i class="ph ph-star-fill text-amber-300 text-sm"></i>
+              <i class="ph ph-star-fill text-amber-300 text-sm"></i>
+            </div>
+            <div class="text-white/60 text-xs">Gemiddelde score 2024</div>
+          </div>
+
+          <!-- Card 5: Availability -->
+          <div class="bento-card">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse"></span>
+              <span class="text-sm font-semibold text-brand-dark">Nu beschikbaar</span>
+            </div>
+            <div class="text-brand-dark/60 text-sm leading-relaxed">Nieuwe aanvragen welkom — wij reageren binnen 2 uur</div>
+            <a href="tel:+31201234567" class="mt-4 flex items-center gap-2 text-brand-red text-sm font-semibold hover:gap-3 transition-all">
+              Bel direct <i class="ph ph-arrow-right text-base"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <span class="text-xs font-medium text-brand-dark tracking-widest uppercase">Scroll</span>
+      <div class="w-px h-8 bg-brand-dark/40 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1/2 bg-brand-red animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ STATS BAR -->
+  <section class="bg-white border-y border-brand-dark/5 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="reveal text-center">
+          <div class="text-4xl font-bold text-brand-dark mb-1 stat-number" data-target="15">0</div>
+          <div class="text-sm text-brand-dark/50 font-medium">Jaar ervaring</div>
+        </div>
+        <div class="reveal delay-100 text-center">
+          <div class="text-4xl font-bold text-brand-dark mb-1"><span class="stat-number" data-target="2400">0</span>+</div>
+          <div class="text-sm text-brand-dark/50 font-medium">Projecten afgerond</div>
+        </div>
+        <div class="reveal delay-200 text-center">
+          <div class="text-4xl font-bold text-brand-dark mb-1"><span class="stat-number" data-target="98">0</span>%</div>
+          <div class="text-sm text-brand-dark/50 font-medium">Tevreden klanten</div>
+        </div>
+        <div class="reveal delay-300 text-center">
+          <div class="text-4xl font-bold text-brand-dark mb-1"><span class="stat-number" data-target="5">0</span> jaar</div>
+          <div class="text-sm text-brand-dark/50 font-medium">Garantie op werk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ SERVICES -->
+  <section id="diensten" class="py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="max-w-2xl mb-16">
+        <div class="reveal inline-flex items-center gap-2 bg-brand-red/8 rounded-full px-4 py-2 mb-6">
+          <i class="ph ph-toolbox text-brand-red text-sm"></i>
+          <span class="text-xs font-semibold text-brand-red uppercase tracking-widest">Onze diensten</span>
+        </div>
+        <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight mb-4">
+          Alles voor uw<br/><em>woning & gebouw</em>
+        </h2>
+        <p class="reveal delay-200 text-lg text-brand-dark/55 leading-relaxed">
+          Van klein onderhoud tot grote renovaties — wij zijn uw vaste onderhoudsparter met alle expertise in huis.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Schilderwerk — Large -->
+        <div class="reveal bento-card lg:col-span-2 group cursor-pointer">
+          <div class="flex items-start justify-between mb-6">
+            <div class="icon-wrap bg-brand-red/10 w-14 h-14 rounded-2xl">
+              <i class="ph ph-paint-roller text-brand-red text-3xl"></i>
+            </div>
+            <span class="text-xs font-semibold bg-brand-red/10 text-brand-red px-3 py-1 rounded-full">Populairst</span>
+          </div>
+          <h3 class="font-bold text-brand-dark text-xl mb-2">Schilderwerk</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed mb-6">Professioneel schilderwerk binnen en buiten. Wij gebruiken uitsluitend duurzame, milieuvriendelijke verf voor een langdurig resultaat dat uw woning beschermt én verfraait.</p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-gray-50 rounded-xl p-3 text-center">
+              <div class="text-xs font-medium text-brand-dark/60 mb-1">Binnenschilderwerk</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3 text-center">
+              <div class="text-xs font-medium text-brand-dark/60 mb-1">Buitenschilderwerk</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-3 text-center">
+              <div class="text-xs font-medium text-brand-dark/60 mb-1">Kozijnen & deuren</div>
+            </div>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 text-brand-red text-sm font-semibold group-hover:gap-3 transition-all">
+            Offerte aanvragen <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- CV-onderhoud -->
+        <div class="reveal delay-100 bento-card group cursor-pointer" style="background: linear-gradient(145deg, #1B6BA8 0%, #134f80 100%);">
+          <div class="icon-wrap bg-white/15 w-14 h-14 rounded-2xl mb-6">
+            <i class="ph ph-thermometer text-white text-3xl"></i>
+          </div>
+          <h3 class="font-bold text-white text-xl mb-2">CV-onderhoud</h3>
+          <p class="text-white/70 text-sm leading-relaxed mb-6">Jaarlijkse ketelservice, reparaties en vervangingen. Wij houden uw verwarmingsinstallatie in topconditie.</p>
+          <a href="#contact" class="inline-flex items-center gap-2 text-white/90 text-sm font-semibold group-hover:gap-3 transition-all">
+            Plan afspraak <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Loodgieterwerk -->
+        <div class="reveal delay-100 bento-card group cursor-pointer">
+          <div class="icon-wrap bg-brand-blue/10 w-14 h-14 rounded-2xl mb-6">
+            <i class="ph ph-drop text-brand-blue text-3xl"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-xl mb-2">Loodgieterwerk</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed mb-6">Lekkages verhelpen, sanitair plaatsen, riolering ontstoppen en leidingen aanleggen. Snel en vakkundig.</p>
+          <div class="flex gap-2 flex-wrap mb-6">
+            <span class="text-xs bg-brand-blue/8 text-brand-blue px-2.5 py-1 rounded-full font-medium">Lekkages</span>
+            <span class="text-xs bg-brand-blue/8 text-brand-blue px-2.5 py-1 rounded-full font-medium">Sanitair</span>
+            <span class="text-xs bg-brand-blue/8 text-brand-blue px-2.5 py-1 rounded-full font-medium">Riolering</span>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 text-brand-blue text-sm font-semibold group-hover:gap-3 transition-all">
+            Offerte aanvragen <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Elektra -->
+        <div class="reveal delay-200 bento-card group cursor-pointer">
+          <div class="icon-wrap bg-amber-500/10 w-14 h-14 rounded-2xl mb-6">
+            <i class="ph ph-lightning text-amber-500 text-3xl"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-xl mb-2">Elektrotechniek</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed mb-6">Groepenkast vernieuwen, stopcontacten plaatsen, verlichting installeren en storingen verhelpen.</p>
+          <div class="mt-auto">
+            <div class="flex items-center gap-2 text-xs text-amber-600 font-semibold">
+              <i class="ph ph-shield-check text-base"></i>
+              VCA-gecertificeerd
+            </div>
+          </div>
+        </div>
+
+        <!-- Timmerwerk -->
+        <div class="reveal delay-200 bento-card group cursor-pointer">
+          <div class="icon-wrap bg-brand-green/10 w-14 h-14 rounded-2xl mb-6">
+            <i class="ph ph-hammer text-brand-green text-3xl"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-xl mb-2">Timmerwerk</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed mb-6">Deuren, kozijnen, vloeren en maatwerk meubilair. Wij werken nauwkeurig met hoogwaardige materialen.</p>
+          <a href="#contact" class="inline-flex items-center gap-2 text-brand-green text-sm font-semibold group-hover:gap-3 transition-all">
+            Meer informatie <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Renovaties — Large -->
+        <div class="reveal delay-300 bento-card lg:col-span-2 group cursor-pointer" style="background: linear-gradient(135deg, #1A2E4A 0%, #2d4a73 100%);">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex-1">
+              <div class="icon-wrap bg-white/10 w-14 h-14 rounded-2xl mb-6">
+                <i class="ph ph-buildings text-white text-3xl"></i>
+              </div>
+              <h3 class="font-bold text-white text-xl mb-2">Renovaties & verbouwingen</h3>
+              <p class="text-white/65 text-sm leading-relaxed mb-6">Van badkamerrenovatie tot volledige verbouwing. Wij verzorgen het complete traject: ontwerp, vergunning, uitvoering en oplevering.</p>
+              <a href="#contact" class="cta-btn text-sm py-2.5 px-5">
+                Bespreek uw project <i class="ph ph-arrow-right"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 md:w-48 flex-shrink-0">
+              <div class="bg-white/8 rounded-2xl p-3 text-center">
+                <i class="ph ph-bathtub text-white/70 text-2xl mb-1 block"></i>
+                <div class="text-xs text-white/60 font-medium">Badkamer</div>
+              </div>
+              <div class="bg-white/8 rounded-2xl p-3 text-center">
+                <i class="ph ph-cooking-pot text-white/70 text-2xl mb-1 block"></i>
+                <div class="text-xs text-white/60 font-medium">Keuken</div>
+              </div>
+              <div class="bg-white/8 rounded-2xl p-3 text-center">
+                <i class="ph ph-door text-white/70 text-2xl mb-1 block"></i>
+                <div class="text-xs text-white/60 font-medium">Kozijnen</div>
+              </div>
+              <div class="bg-white/8 rounded-2xl p-3 text-center">
+                <i class="ph ph-house text-white/70 text-2xl mb-1 block"></i>
+                <div class="text-xs text-white/60 font-medium">Dakkapel</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dakwerk -->
+        <div class="reveal delay-300 bento-card group cursor-pointer">
+          <div class="icon-wrap bg-brand-red/10 w-14 h-14 rounded-2xl mb-6">
+            <i class="ph ph-house-simple text-brand-red text-3xl"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-xl mb-2">Dakwerk</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed mb-4">Dakinspecties, daklekkages verhelpen, dakpannen vervangen en dakisolatie plaatsen.</p>
+          <div class="flex items-center gap-2 text-xs text-brand-dark/50 font-medium">
+            <i class="ph ph-seal-check text-brand-green text-base"></i>
+            10 jaar garantie op dakwerk
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ ABOUT -->
+  <section id="over-ons" class="py-28 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Visual side -->
+        <div class="reveal-left relative">
+          <div class="relative">
+            <!-- Main card -->
+            <div class="bg-brand-dark rounded-[2.5rem] p-8 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-brand-blue rounded-full opacity-10 -translate-y-1/2 translate-x-1/2"></div>
+              <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-green rounded-full opacity-10 translate-y-1/2 -translate-x-1/2"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-8">
+                  <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <i class="ph ph-user-circle text-white text-3xl"></i>
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-lg">Marco van der Berg</div>
+                    <div class="text-white/50 text-sm">Eigenaar & Directeur</div>
+                  </div>
+                </div>
+
+                <blockquote class="text-white/80 text-base leading-relaxed italic mb-8">
+                  "Bij Nexa geloven we dat elke woning de best mogelijke zorg verdient. Ons team staat elke dag klaar om uw vertrouwen waar te maken."
+                </blockquote>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                  <div class="text-center">
+                    <div class="text-white font-bold text-2xl">15+</div>
+                    <div class="text-white/40 text-xs mt-1">Jaar actief</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-white font-bold text-2xl">32</div>
+                    <div class="text-white/40 text-xs mt-1">Medewerkers</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="text-white font-bold text-2xl">8</div>
+                    <div class="text-white/40 text-xs mt-1">Specialismen</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating badge -->
+            <div class="absolute -top-5 -right-5 bg-white rounded-2xl p-4 shadow-medium flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center">
+                <i class="ph ph-leaf text-brand-green text-xl"></i>
+              </div>
+              <div>
+                <div class="text-brand-dark font-bold text-sm">Duurzaam</div>
+                <div class="text-brand-dark/45 text-xs">Milieuvriendelijk werken</div>
+              </div>
+            </div>
+
+            <!-- Award badge -->
+            <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl p-4 shadow-medium flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center">
+                <i class="ph ph-medal text-amber-500 text-xl"></i>
+              </div>
+              <div>
+                <div class="text-brand-dark font-bold text-sm">Erkend bedrijf</div>
+                <div class="text-brand-dark/45 text-xs">VCA & ISO gecertificeerd</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text side -->
+        <div>
+          <div class="reveal inline-flex items-center gap-2 bg-brand-green/8 rounded-full px-4 py-2 mb-6">
+            <i class="ph ph-users text-brand-green text-sm"></i>
+            <span class="text-xs font-semibold text-brand-green uppercase tracking-widest">Over Nexa</span>
+          </div>
+
+          <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight mb-6">
+            Meer dan<br/><em>vakmanschap</em>
+          </h2>
+
+          <p class="reveal delay-200 text-brand-dark/60 leading-relaxed mb-6">
+            Nexa Onderhoudsbedrijf is in 2009 opgericht met één doel: eigenaren en beheerders ontzorgen bij het onderhoud van hun pand. Wij werken in de regio Amsterdam met een vast team van 32 gecertificeerde vakmensen.
+          </p>
+
+          <p class="reveal delay-300 text-brand-dark/60 leading-relaxed mb-10">
+            Ons onderscheid zit in de aanpak: transparante communicatie, vaste contactpersoon en schone werkplek na afloop. Wij geloven dat goed onderhoud begint bij een eerlijk gesprek.
+          </p>
+
+          <!-- Values -->
+          <div class="reveal delay-300 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl">
+              <div class="icon-wrap bg-brand-red/10 flex-shrink-0">
+                <i class="ph ph-shield-check text-brand-red text-xl"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-brand-dark text-sm mb-1">Betrouwbaar</div>
+                <div class="text-xs text-brand-dark/50 leading-relaxed">Eerlijke prijs, geen verrassingen achteraf</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl">
+              <div class="icon-wrap bg-brand-blue/10 flex-shrink-0">
+                <i class="ph ph-clock text-brand-blue text-xl"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-brand-dark text-sm mb-1">Punctueel</div>
+                <div class="text-xs text-brand-dark/50 leading-relaxed">Altijd op tijd, werk binnen planning</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl">
+              <div class="icon-wrap bg-brand-green/10 flex-shrink-0">
+                <i class="ph ph-leaf text-brand-green text-xl"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-brand-dark text-sm mb-1">Duurzaam</div>
+                <div class="text-xs text-brand-dark/50 leading-relaxed">Milieuvriendelijke materialen en methodes</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl">
+              <div class="icon-wrap bg-amber-500/10 flex-shrink-0">
+                <i class="ph ph-trophy text-amber-500 text-xl"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-brand-dark text-sm mb-1">Vakmanschap</div>
+                <div class="text-xs text-brand-dark/50 leading-relaxed">Gecertificeerd & continu bijgeschoold</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal delay-400">
+            <a href="#contact" class="cta-btn">
+              Maak kennis met ons team
+              <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ PROCESS -->
+  <section id="werkwijze" class="py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="reveal inline-flex items-center gap-2 bg-brand-blue/8 rounded-full px-4 py-2 mb-6">
+          <i class="ph ph-path text-brand-blue text-sm"></i>
+          <span class="text-xs font-semibold text-brand-blue uppercase tracking-widest">Onze werkwijze</span>
+        </div>
+        <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight mb-4">
+          Van aanvraag tot<br/><em>oplevering</em>
+        </h2>
+        <p class="reveal delay-200 text-brand-dark/55 leading-relaxed">
+          Een helder, transparant proces waarbij u altijd weet waar u aan toe bent.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6 relative">
+        <div class="hidden md:block process-line"></div>
+
+        <!-- Step 1 -->
+        <div class="reveal bento-card text-center relative">
+          <div class="w-16 h-16 rounded-2xl bg-brand-red/10 flex items-center justify-center mx-auto mb-5">
+            <i class="ph ph-chat-circle-text text-brand-red text-3xl"></i>
+          </div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-brand-red text-white text-xs font-bold flex items-center justify-center">1</div>
+          <h3 class="font-bold text-brand-dark text-base mb-2">Gratis adviesgesprek</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed">Vertel ons over uw wensen. Wij luisteren en geven eerlijk advies over de beste aanpak.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal delay-100 bento-card text-center relative">
+          <div class="w-16 h-16 rounded-2xl bg-brand-blue/10 flex items-center justify-center mx-auto mb-5">
+            <i class="ph ph-file-text text-brand-blue text-3xl"></i>
+          </div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center">2</div>
+          <h3 class="font-bold text-brand-dark text-base mb-2">Duidelijke offerte</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed">U ontvangt binnen 48 uur een gedetailleerde, transparante offerte zonder verborgen kosten.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal delay-200 bento-card text-center relative">
+          <div class="w-16 h-16 rounded-2xl bg-brand-green/10 flex items-center justify-center mx-auto mb-5">
+            <i class="ph ph-hammer text-brand-green text-3xl"></i>
+          </div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-brand-green text-white text-xs font-bold flex items-center justify-center">3</div>
+          <h3 class="font-bold text-brand-dark text-base mb-2">Vakkundige uitvoering</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed">Ons gecertificeerde team voert het werk uit zoals afgesproken. Schoon, netjes en binnen planning.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="reveal delay-300 bento-card text-center relative">
+          <div class="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto mb-5">
+            <i class="ph ph-check-circle text-amber-500 text-3xl"></i>
+          </div>
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">4</div>
+          <h3 class="font-bold text-brand-dark text-base mb-2">Oplevering & garantie</h3>
+          <p class="text-brand-dark/55 text-sm leading-relaxed">Na goedkeuring ontvangt u garantiebewijs. Wij blijven uw contactpunt voor vervolgonderhoud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ TESTIMONIALS -->
+  <section class="py-28 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="reveal inline-flex items-center gap-2 bg-amber-500/10 rounded-full px-4 py-2 mb-6">
+            <i class="ph ph-star text-amber-500 text-sm"></i>
+            <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest">Klantbeoordelingen</span>
+          </div>
+          <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight">
+            Wat onze klanten<br/><em>zeggen</em>
+          </h2>
+        </div>
+        <div class="reveal delay-200 flex items-center gap-4 bg-amber-50 border border-amber-100 rounded-2xl px-6 py-4">
+          <div class="text-5xl font-bold text-brand-dark">9.4</div>
+          <div>
+            <div class="flex gap-0.5 mb-1">
+              <i class="ph ph-star-fill text-amber-400 text-lg"></i>
+              <i class="ph ph-star-fill text-amber-400 text-lg"></i>
+              <i class="ph ph-star-fill text-amber-400 text-lg"></i>
+              <i class="ph ph-star-fill text-amber-400 text-lg"></i>
+              <i class="ph ph-star-fill text-amber-400 text-lg"></i>
+            </div>
+            <div class="text-sm text-brand-dark/50">840+ beoordelingen</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Testimonial 1 -->
+        <div class="reveal testimonial-card">
+          <div class="flex gap-0.5 mb-4">
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-brand-dark/70 text-sm leading-relaxed mb-5">
+            "Nexa heeft onze hele woning binnen geschilderd. Schoon werk, op tijd klaar en een eerlijke prijs. De communicatie was uitstekend. Absoluut een aanrader!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-red to-orange-400 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">S</div>
+            <div>
+              <div class="font-semibold text-brand-dark text-sm">Sandra de Vries</div>
+              <div class="text-xs text-brand-dark/40">Amsterdam-Zuid • Schilderwerk</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="reveal delay-100 testimonial-card" style="background: linear-gradient(135deg, #1A2E4A 0%, #2d4a73 100%); border-color: transparent;">
+          <div class="flex gap-0.5 mb-4">
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-5">
+            "De CV-ketel was stuk midden in de winter. Nexa was er binnen 2 uur en heeft alles vakkundig gerepareerd. Prijsafspraken werden strikt nagekomen."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">R</div>
+            <div>
+              <div class="font-semibold text-white text-sm">Ruben Janssen</div>
+              <div class="text-xs text-white/40">Amstelveen • CV-onderhoud</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="reveal delay-200 testimonial-card">
+          <div class="flex gap-0.5 mb-4">
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-brand-dark/70 text-sm leading-relaxed mb-5">
+            "Badkamerrenovatie van A tot Z door Nexa verzorgd. Van ontwerp tot oplevering verliep alles vlekkeloos. Onze nieuwe badkamer is prachtig geworden!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-green to-brand-blue flex items-center justify-center text-white text-sm font-bold flex-shrink-0">L</div>
+            <div>
+              <div class="font-semibold text-brand-dark text-sm">Lieke en Thomas Bakker</div>
+              <div class="text-xs text-brand-dark/40">Utrecht • Badkamerrenovatie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="reveal delay-100 testimonial-card">
+          <div class="flex gap-0.5 mb-4">
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-brand-dark/70 text-sm leading-relaxed mb-5">
+            "Zeer professioneel bedrijf. Dak lekte al jaren en niemand kon het goed oplossen. Nexa heeft dit definitief verholpen met 10 jaar garantie!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-navy-600 to-brand-blue flex items-center justify-center text-white text-sm font-bold flex-shrink-0">H</div>
+            <div>
+              <div class="font-semibold text-brand-dark text-sm">Hans Vermeer</div>
+              <div class="text-xs text-brand-dark/40">Haarlem • Dakwerk</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div class="reveal delay-200 testimonial-card">
+          <div class="flex gap-0.5 mb-4">
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-fill text-amber-400 text-sm"></i>
+            <i class="ph ph-star-half-fill text-amber-400 text-sm"></i>
+          </div>
+          <p class="text-brand-dark/70 text-sm leading-relaxed mb-5">
+            "Fijn bedrijf met goede communicatie. Elektra project netjes uitgevoerd, groepenkast vernieuwd en alles gekeurd. Zeker bij terugkomst."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-red to-brand-dark flex items-center justify-center text-white text-sm font-bold flex-shrink-0">M</div>
+            <div>
+              <div class="font-semibold text-brand-dark text-sm">Monique Peters</div>
+              <div class="text-xs text-brand-dark/40">Amsterdam-Noord • Elektra</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA card -->
+        <div class="reveal delay-300 testimonial-card" style="background: linear-gradient(135deg, #D42B2B 0%, #a31e1e 100%); border-color: transparent; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <i class="ph ph-quotes text-white/20 text-5xl mb-4 block"></i>
+            <p class="text-white/90 text-base font-medium leading-relaxed mb-6">
+              Word ook een tevreden Nexa-klant. Vraag vandaag nog een gratis offerte aan.
+            </p>
+          </div>
+          <a href="#contact" class="bg-white text-brand-red font-bold text-sm py-3 px-5 rounded-full inline-flex items-center gap-2 hover:bg-gray-50 transition-colors w-fit">
+            Offerte aanvragen <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ PROJECTS STRIP -->
+  <section id="projecten" class="py-28 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="reveal inline-flex items-center gap-2 bg-brand-dark/6 rounded-full px-4 py-2 mb-6">
+          <i class="ph ph-image text-brand-dark/60 text-sm"></i>
+          <span class="text-xs font-semibold text-brand-dark/60 uppercase tracking-widest">Recent werk</span>
+        </div>
+        <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight">
+          Onze <em>projecten</em>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="reveal bento-card col-span-2 row-span-2 min-h-[280px] flex flex-col justify-end relative overflow-hidden group"
+             style="background: linear-gradient(to bottom, #1B6BA8, #134f80);">
+          <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity duration-500"
+               style="background: repeating-linear-gradient(45deg, white 0px, white 1px, transparent 1px, transparent 10px);"></div>
+          <div class="relative z-10 p-2">
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Amsterdam-Zuid</span>
+            <h3 class="text-white font-bold text-xl mb-1">Volledige gevelschildering</h3>
+            <p class="text-white/60 text-sm">Appartementencomplex, 24 woningen</p>
+          </div>
+        </div>
+
+        <div class="reveal delay-100 bento-card min-h-[130px] flex flex-col justify-end relative overflow-hidden group"
+             style="background: linear-gradient(135deg, #4E9D45, #2d7a25);">
+          <div class="relative z-10 p-1">
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Haarlem</span>
+            <h3 class="text-white font-bold text-base">Badkamerrenovatie</h3>
+          </div>
+        </div>
+
+        <div class="reveal delay-200 bento-card min-h-[130px] flex flex-col justify-end relative overflow-hidden group"
+             style="background: linear-gradient(135deg, #1A2E4A, #2d4a73);">
+          <div class="relative z-10 p-1">
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Utrecht</span>
+            <h3 class="text-white font-bold text-base">Dakkapel plaatsen</h3>
+          </div>
+        </div>
+
+        <div class="reveal delay-100 bento-card min-h-[130px] flex flex-col justify-end relative overflow-hidden group"
+             style="background: linear-gradient(135deg, #D42B2B, #a31e1e);">
+          <div class="relative z-10 p-1">
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Amstelveen</span>
+            <h3 class="text-white font-bold text-base">CV-installatie</h3>
+          </div>
+        </div>
+
+        <div class="reveal delay-200 bento-card col-span-1 min-h-[130px] flex flex-col justify-end relative overflow-hidden group"
+             style="background: linear-gradient(135deg, #b07a2a, #8a5d1a);">
+          <div class="relative z-10 p-1">
+            <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">Diemen</span>
+            <h3 class="text-white font-bold text-base">Keukenrenovatie</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ CONTACT -->
+  <section id="contact" class="py-28 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <!-- Left: Info -->
+        <div>
+          <div class="reveal inline-flex items-center gap-2 bg-brand-red/8 rounded-full px-4 py-2 mb-6">
+            <i class="ph ph-envelope text-brand-red text-sm"></i>
+            <span class="text-xs font-semibold text-brand-red uppercase tracking-widest">Neem contact op</span>
+          </div>
+
+          <h2 class="reveal delay-100 font-serif text-4xl lg:text-5xl font-bold text-brand-dark leading-tight tracking-tight mb-6">
+            Klaar om te<br/><em>beginnen?</em>
+          </h2>
+
+          <p class="reveal delay-200 text-brand-dark/60 leading-relaxed mb-10">
+            Vraag een gratis offerte aan of plan direct een inspectie in. Wij reageren binnen 2 uur op werkdagen.
+          </p>
+
+          <!-- Contact options -->
+          <div class="reveal delay-300 space-y-4 mb-10">
+            <a href="tel:+31201234567" class="flex items-center gap-4 p-5 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors group">
+              <div class="icon-wrap bg-brand-red/10 w-12 h-12 rounded-xl flex-shrink-0">
+                <i class="ph ph-phone text-brand-red text-2xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-brand-dark/40 font-medium mb-0.5 uppercase tracking-wider">Telefoon</div>
+                <div class="font-bold text-brand-dark text-lg">020 123 4567</div>
+              </div>
+              <i class="ph ph-arrow-right text-brand-dark/25 ml-auto group-hover:text-brand-red transition-colors"></i>
+            </a>
+
+            <a href="mailto:info@nexa-onderhoud.nl" class="flex items-center gap-4 p-5 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors group">
+              <div class="icon-wrap bg-brand-blue/10 w-12 h-12 rounded-xl flex-shrink-0">
+                <i class="ph ph-envelope text-brand-blue text-2xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-brand-dark/40 font-medium mb-0.5 uppercase tracking-wider">E-mail</div>
+                <div class="font-bold text-brand-dark">info@nexa-onderhoud.nl</div>
+              </div>
+              <i class="ph ph-arrow-right text-brand-dark/25 ml-auto group-hover:text-brand-blue transition-colors"></i>
+            </a>
+
+            <div class="flex items-center gap-4 p-5 bg-gray-50 rounded-2xl">
+              <div class="icon-wrap bg-brand-green/10 w-12 h-12 rounded-xl flex-shrink-0">
+                <i class="ph ph-map-pin text-brand-green text-2xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-brand-dark/40 font-medium mb-0.5 uppercase tracking-wider">Adres</div>
+                <div class="font-bold text-brand-dark">Keizersgracht 123, Amsterdam</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opening hours -->
+          <div class="reveal delay-400 bg-brand-dark rounded-2xl p-6 text-white">
+            <h3 class="font-bold mb-4 flex items-center gap-2">
+              <i class="ph ph-clock text-brand-red"></i>
+              Openingstijden
+            </h3>
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-white/60">Maandag – Vrijdag</span>
+                <span class="font-medium">07:30 – 17:30</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-white/60">Zaterdag</span>
+                <span class="font-medium">09:00 – 14:00</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-white/60">Zondag</span>
+                <span class="text-white/40">Gesloten</span>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex items-center gap-2 text-sm">
+                <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                <span class="text-white/60">Spoedlijn: <span class="text-white font-medium">020 123 4568</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="reveal-right">
+          <div class="bg-gray-50 rounded-[2rem] p-8">
+            <h3 class="font-bold text-brand-dark text-xl mb-1">Aanvraagformulier</h3>
+            <p class="text-brand-dark/50 text-sm mb-8">Ontvang binnen 48 uur een gratis offerte</p>
+
+            <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">Voornaam *</label>
+                  <input type="text" required placeholder="Jan" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark placeholder-brand-dark/25 transition-all duration-200" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">Achternaam *</label>
+                  <input type="text" required placeholder="Jansen" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark placeholder-brand-dark/25 transition-all duration-200" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">E-mailadres *</label>
+                  <input type="email" required placeholder="jan@email.nl" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark placeholder-brand-dark/25 transition-all duration-200" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">Telefoonnummer</label>
+                  <input type="tel" placeholder="06 12345678" class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark placeholder-brand-dark/25 transition-all duration-200" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">Dienst *</label>
+                <select required class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark transition-all duration-200 appearance-none cursor-pointer">
+                  <option value="" disabled selected>Selecteer een dienst</option>
+                  <option>Schilderwerk (binnen)</option>
+                  <option>Schilderwerk (buiten)</option>
+                  <option>CV-onderhoud / installatie</option>
+                  <option>Loodgieterwerk</option>
+                  <option>Elektrotechniek</option>
+                  <option>Timmerwerk</option>
+                  <option>Dakwerk</option>
+                  <option>Badkamerrenovatie</option>
+                  <option>Keukenrenovatie</option>
+                  <option>Verbouwing</option>
+                  <option>Anders</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-brand-dark/60 uppercase tracking-wider mb-2">Uw bericht *</label>
+                <textarea required rows="4" placeholder="Omschrijf kort uw situatie en wensen..." class="w-full bg-white border border-brand-dark/10 rounded-xl px-4 py-3.5 text-sm text-brand-dark placeholder-brand-dark/25 transition-all duration-200 resize-none"></textarea>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="privacy" required class="mt-1 w-4 h-4 accent-brand-red cursor-pointer" />
+                <label for="privacy" class="text-xs text-brand-dark/55 leading-relaxed cursor-pointer">
+                  Ik ga akkoord met het <a href="#" class="text-brand-red underline">privacybeleid</a> van Nexa Onderhoudsbedrijf.
+                </label>
+              </div>
+
+              <button type="submit" class="cta-btn w-full justify-center text-base py-4">
+                <i class="ph ph-paper-plane-right"></i>
+                Gratis offerte aanvragen
+              </button>
+            </form>
+
+            <!-- Success state (hidden) -->
+            <div id="form-success" class="hidden text-center py-8">
+              <div class="w-16 h-16 rounded-2xl bg-brand-green/10 flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-check-circle text-brand-green text-3xl"></i>
+              </div>
+              <h3 class="font-bold text-brand-dark text-lg mb-2">Aanvraag ontvangen!</h3>
+              <p class="text-brand-dark/55 text-sm">Wij nemen binnen 2 uur contact met u op.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ FOOTER -->
+  <footer class="bg-brand-dark text-white py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-5">
+            <svg width="44" height="38" viewBox="0 0 48 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 2L44 18H4L24 2Z" fill="none" stroke="#4E9D45" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M8 18V38H40V18" fill="none" stroke="#1B6BA8" stroke-width="3"/>
+              <line x1="8" y1="38" x2="40" y2="38" stroke="#1B6BA8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M15 27l6 6 12-12" stroke="#D42B2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="font-bold text-white text-lg leading-tight tracking-tight">nexa</div>
+              <div class="text-[10px] font-medium text-white/30 uppercase tracking-widest leading-tight">onderhoudsbedrijf</div>
+            </div>
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed mb-6 max-w-sm">
+            Al meer dan 15 jaar dé onderhoudsparter voor woningen en gebouwen in de regio Amsterdam. Vakmanschap dat u kunt vertrouwen.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-white/15 transition-colors flex items-center justify-center">
+              <i class="ph ph-facebook-logo text-white/60 text-lg"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-white/15 transition-colors flex items-center justify-center">
+              <i class="ph ph-instagram-logo text-white/60 text-lg"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-white/15 transition-colors flex items-center justify-center">
+              <i class="ph ph-linkedin-logo text-white/60 text-lg"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/8 hover:bg-white/15 transition-colors flex items-center justify-center">
+              <i class="ph ph-google-logo text-white/60 text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Diensten -->
+        <div>
+          <h4 class="font-semibold text-white text-sm uppercase tracking-widest mb-5">Diensten</h4>
+          <ul class="space-y-3">
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Schilderwerk</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">CV-onderhoud</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Loodgieterwerk</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Elektrotechniek</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Timmerwerk</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Dakwerk</a></li>
+            <li><a href="#diensten" class="text-white/50 hover:text-white text-sm transition-colors">Renovaties</a></li>
+          </ul>
+        </div>
+
+        <!-- Bedrijf -->
+        <div>
+          <h4 class="font-semibold text-white text-sm uppercase tracking-widest mb-5">Bedrijf</h4>
+          <ul class="space-y-3 mb-6">
+            <li><a href="#over-ons" class="text-white/50 hover:text-white text-sm transition-colors">Over ons</a></li>
+            <li><a href="#werkwijze" class="text-white/50 hover:text-white text-sm transition-colors">Werkwijze</a></li>
+            <li><a href="#projecten" class="text-white/50 hover:text-white text-sm transition-colors">Projecten</a></li>
+            <li><a href="#contact" class="text-white/50 hover:text-white text-sm transition-colors">Contact</a></li>
+          </ul>
+
+          <div class="p-4 bg-brand-red/20 rounded-xl border border-brand-red/30">
+            <div class="text-xs text-brand-red font-semibold mb-1 uppercase tracking-wider">Spoedlijn</div>
+            <a href="tel:+31201234568" class="text-white font-bold">020 123 4568</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-white/30 text-xs">
+          © 2024 Nexa Onderhoudsbedrijf B.V. — KvK 12345678
+        </div>
+        <div class="flex gap-5">
+          <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Privacybeleid</a>
+          <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Algemene voorwaarden</a>
+          <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Cookiebeleid</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════ SCRIPTS -->
+  <script>
+    // ── Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ── Mobile menu toggle
+    let menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      const menu = document.getElementById('mobile-menu');
+      const bar1 = document.getElementById('bar1');
+      const bar2 = document.getElementById('bar2');
+      const bar3 = document.getElementById('bar3');
+
+      if (menuOpen) {
+        menu.classList.add('open');
+        bar1.style.transform = 'translateY(8px) rotate(45deg)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+      } else {
+        menu.classList.remove('open');
+        bar1.style.transform = '';
+        bar2.style.opacity = '';
+        bar3.style.transform = '';
+      }
+    }
+
+    // ── Intersection Observer for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ── Counter animation
+    function animateCounter(el, target, duration = 2000) {
+      const start = 0;
+      const startTime = performance.now();
+      const update = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current.toLocaleString('nl-NL');
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target.toLocaleString('nl-NL');
+      };
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+          entry.target.dataset.counted = true;
+          const target = parseInt(entry.target.dataset.target);
+          animateCounter(entry.target, target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    // ── Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ── Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      const btn = form.querySelector('button[type="submit"]');
+
+      btn.textContent = 'Bezig...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.classList.remove('hidden');
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
